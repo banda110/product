@@ -88,6 +88,7 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
 
 
 /* order form */
+[hidden]{display:none!important}
 .order form{background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:var(--s300);display:grid;gap:var(--s200);max-width:560px}
 .order label,.order legend{font-weight:500;display:block;margin-bottom:6px}
 .order input[type=text],.order input[type=tel],.order textarea,.order select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px}
@@ -169,9 +170,11 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
    <p><span>سعر المنتج</span><strong id="s-price">390 جنيه</strong></p>
    <p><span>التوصيل</span><strong id="s-ship">بنأكده معاك على واتساب</strong></p>
   </div>
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><label>website<input id="f-hp" type="text" tabindex="-1" autocomplete="off"></label></div>
   <p class="err" id="f-err" role="alert"></p>
-  <button class="btn button-lg" type="submit">تأكيد الطلب على واتساب</button>
-  <p class="caption-2 muted">بعد الضغط هيفتح واتساب برسالة جاهزة فيها بيانات طلبك. اضغط إرسال علشان الطلب يوصلنا.</p>
+  <button class="btn button-lg" type="submit">تأكيد الطلب</button>
+  <button class="btn button-lg" type="button" id="f-wa" hidden>ابعت الطلب على واتساب</button>
+  <p class="caption-2 muted">الطلب بيوصلنا مباشرة، وهنتواصل معاك للتأكيد.</p>
  </form>
 </div></section>
 
@@ -264,6 +267,7 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
   var q=document.getElementById('f-qty'),sp=document.getElementById('s-price'),er=document.getElementById('f-err');
   function upd(){sp.textContent=P[q.value]+' جنيه'}
   q.addEventListener('change',upd);upd();
+  document.getElementById('f-wa').addEventListener('click',function(){if(f._wa)f._wa()});
   f.addEventListener('submit',function(e){
    e.preventDefault();
    var n=document.getElementById('f-name').value.trim(),ph=document.getElementById('f-phone').value.trim(),a=document.getElementById('f-addr').value.trim();
@@ -274,7 +278,14 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
    var pay=f.pay.value;
    var m='طلب جديد من الصفحة\nالاسم: '+n+'\nالتليفون: '+ph+'\nالعنوان: '+a+'\nالمنتج: سماعات (تصميم مشابه)\nالعدد: '+q.value+'\nالسعر: '+P[q.value]+' جنيه (التوصيل يتأكد على واتساب)\nطريقة الدفع: '+N[pay];
    if(pay!=='cod')m+='\nهحوّل على 01032715994 وهبعت صورة التحويل هنا.';
-   window.open('https://wa.me/201032715994?text='+encodeURIComponent(m),'_blank','noopener');
+   var btn=f.querySelector('button[type=submit]');btn.disabled=true;er.style.color='';er.textContent='جاري إرسال الطلب...';
+   var wa=function(){window.open('https://wa.me/201032715994?text='+encodeURIComponent(m),'_blank','noopener')};
+   fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:d,address:a,qty:+q.value,pay:pay,website:document.getElementById('f-hp').value})})
+    .then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
+    .then(function(ok){
+     if(ok){f.reset();upd();er.style.color='#12684A';er.textContent=pay==='cod'?'وصلنا طلبك. هنتواصل معاك على رقمك للتأكيد.':'وصلنا طلبك. حوّل على 01032715994 وابعت صورة التحويل على واتساب.';btn.disabled=false}
+     else throw 0})
+    .catch(function(){er.textContent='مقدرناش نبعت الطلب من الصفحة. اضغط الزرار التاني علشان تبعته على واتساب.';btn.disabled=false;document.getElementById('f-wa').hidden=false;f._wa=wa});
   });
  })();
 </script>
