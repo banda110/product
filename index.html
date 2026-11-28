@@ -86,6 +86,22 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
 .catalog .card.empty:hover{transform:none}
 .catalog .soon{display:inline-block;margin-top:var(--s75);color:var(--muted)}
 
+
+/* order form */
+.order form{background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:var(--s300);display:grid;gap:var(--s200);max-width:560px}
+.order label,.order legend{font-weight:500;display:block;margin-bottom:6px}
+.order input[type=text],.order input[type=tel],.order textarea,.order select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px}
+.order textarea{min-height:88px;resize:vertical}
+.order fieldset{border:0;padding:0;min-width:0}
+.order .opt{display:flex;gap:var(--s100);align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:var(--s75);cursor:pointer;font-weight:400!important}
+.opt input{margin-top:6px;accent-color:var(--green);flex:none}
+.opt small{display:block;color:var(--muted);font-size:14px;line-height:20px}
+.sum{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:12px}
+.sum p{display:flex;justify-content:space-between;gap:12px}
+.order .err{color:#a3261b;min-height:20px}
+.order button.btn{border:0;font-family:inherit;cursor:pointer;justify-content:center;width:100%}
+.order input:focus-visible,.order textarea:focus-visible,.order select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
 /* scroll animation layer */
 .fx{position:fixed;top:0;left:0;pointer-events:none;will-change:transform,opacity}
 #fxcase{z-index:2;width:120px;height:100px;margin:-50px 0 0 -60px}
@@ -110,6 +126,7 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
 <nav aria-label="القائمة">
  <a href="#top" aria-current="page">سماعات لاسلكية</a>
  <a href="#products">المنتجات</a>
+ <a href="#order">اطلب</a>
  <a href="#catalog">الكتالوج</a>
 </nav>
 <main id="main">
@@ -133,6 +150,29 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
 
 <section class="tagline green"><div class="wrap">
  <p class="heading-3" id="tag" data-text="سماعات لاسلكية بـ 390 جنيه للقطعة. اطلب قطعتين بـ 600 جنيه أو 3 قطع بـ 800 جنيه."></p>
+</div></section>
+
+<section id="order" class="rv light order"><div class="wrap">
+ <h2 class="heading-5">اطلب دلوقتي</h2>
+ <form id="orderForm" novalidate>
+  <div><label for="f-name">الاسم</label><input id="f-name" type="text" autocomplete="name" required></div>
+  <div><label for="f-phone">رقم التليفون</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
+  <div><label for="f-addr">العنوان بالتفصيل (المحافظة، المدينة، الشارع)</label><textarea id="f-addr" autocomplete="street-address" required></textarea></div>
+  <div><label for="f-qty">العدد</label>
+   <select id="f-qty"><option value="1">قطعة واحدة: 390 جنيه</option><option value="2">قطعتين: 600 جنيه</option><option value="3">3 قطع: 800 جنيه</option></select></div>
+  <fieldset><legend>طريقة الدفع</legend>
+   <label class="opt"><input type="radio" name="pay" value="instapay" checked><span>انستا باي<small>تحوّل على 01032715994 وتأكد الطلب على واتساب</small></span></label>
+   <label class="opt"><input type="radio" name="pay" value="cash"><span>فودافون كاش<small>تحوّل على 01032715994 وتأكد الطلب على واتساب</small></span></label>
+   <label class="opt"><input type="radio" name="pay" value="cod"><span>الدفع عند الاستلام<small>الطلب بيتأكد من الصفحة</small></span></label>
+  </fieldset>
+  <div class="sum" aria-live="polite">
+   <p><span>سعر المنتج</span><strong id="s-price">390 جنيه</strong></p>
+   <p><span>التوصيل</span><strong id="s-ship">بنأكده معاك على واتساب</strong></p>
+  </div>
+  <p class="err" id="f-err" role="alert"></p>
+  <button class="btn button-lg" type="submit">تأكيد الطلب على واتساب</button>
+  <p class="caption-2 muted">بعد الضغط هيفتح واتساب برسالة جاهزة فيها بيانات طلبك. اضغط إرسال علشان الطلب يوصلنا.</p>
+ </form>
 </div></section>
 
 <section id="how" class="rv light"><div class="wrap">
@@ -215,6 +255,27 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
   addEventListener('scroll',req,{passive:true});
   addEventListener('resize',function(){measure();req()});
   addEventListener('load',function(){measure();req()});
+ })();
+
+ /* order form */
+ (function(){
+  var f=document.getElementById('orderForm');if(!f)return;
+  var P={1:390,2:600,3:800},N={instapay:'انستا باي',cash:'فودافون كاش',cod:'الدفع عند الاستلام'};
+  var q=document.getElementById('f-qty'),sp=document.getElementById('s-price'),er=document.getElementById('f-err');
+  function upd(){sp.textContent=P[q.value]+' جنيه'}
+  q.addEventListener('change',upd);upd();
+  f.addEventListener('submit',function(e){
+   e.preventDefault();
+   var n=document.getElementById('f-name').value.trim(),ph=document.getElementById('f-phone').value.trim(),a=document.getElementById('f-addr').value.trim();
+   var d=ph.replace(/[\s\-+]/g,'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632});
+   if(!n||!a){er.textContent='اكتب الاسم والعنوان.';return}
+   if(!/^(01\d{9}|201\d{9})$/.test(d)){er.textContent='اكتب رقم تليفون مصري صحيح (11 رقم).';return}
+   er.textContent='';
+   var pay=f.pay.value;
+   var m='طلب جديد من الصفحة\nالاسم: '+n+'\nالتليفون: '+ph+'\nالعنوان: '+a+'\nالمنتج: سماعات (تصميم مشابه)\nالعدد: '+q.value+'\nالسعر: '+P[q.value]+' جنيه (التوصيل يتأكد على واتساب)\nطريقة الدفع: '+N[pay];
+   if(pay!=='cod')m+='\nهحوّل على 01032715994 وهبعت صورة التحويل هنا.';
+   window.open('https://wa.me/201032715994?text='+encodeURIComponent(m),'_blank','noopener');
+  });
  })();
 </script>
 </body></html>
