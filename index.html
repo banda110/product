@@ -80,6 +80,11 @@ details p{margin-top:var(--s100);color:var(--muted)}
 footer{padding:var(--s400) 0;background:var(--cream);color:var(--ink)}
 footer .muted{color:var(--muted)}
 footer a{color:var(--muted);margin-inline-end:var(--s200)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:var(--s100);margin-bottom:var(--s200)}
+.gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;background:#fff}
+.catalog .card.empty{border-style:dashed;background:transparent;display:flex;flex-direction:column;justify-content:center;min-height:160px}
+.catalog .card.empty:hover{transform:none}
+.catalog .soon{display:inline-block;margin-top:var(--s75);color:var(--muted)}
 
 /* scroll animation layer */
 .fx{position:fixed;top:0;left:0;pointer-events:none;will-change:transform,opacity}
@@ -105,6 +110,7 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
 <nav aria-label="القائمة">
  <a href="#top" aria-current="page">سماعات لاسلكية</a>
  <a href="#products">المنتجات</a>
+ <a href="#catalog">الكتالوج</a>
 </nav>
 <main id="main">
 <header class="hero green" id="top"><div class="wrap">
@@ -121,7 +127,7 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
 <section id="products" class="rv green"><div class="wrap">
  <h2 class="heading-5">المنتج</h2>
  <div class="grid">
-  <article class="card"><h3 class="title-2">سماعات شبه AirPods (تصميم مشابه)</h3><p class="body-3 muted">اسأل على واتساب عن المواصفات قبل ما تطلب.</p><p class="body-2 price"><s class="muted">599 جنيه</s> 390 جنيه للقطعة</p><p class="body-3 muted">قطعتين بـ 600 جنيه · 3 قطع بـ 800 جنيه</p><p class="caption-2 muted note">منتج بتصميم مشابه، مش منتج آبل الأصلي.</p></article>
+  <article class="card"><div class="gallery"><img src="images/earbuds-hand.jpg" width="900" height="900" alt="سماعة لاسلكية في اليد وعلبة الشحن مفتوحة" loading="lazy"><img src="images/earbuds-contents.jpg" width="680" height="680" alt="محتويات العلبة: السماعتان وعلبة الشحن والكابل ومقاسات السيليكون" loading="lazy"></div><h3 class="title-2">سماعات شبه AirPods (تصميم مشابه)</h3><p class="body-3 muted">اسأل على واتساب عن المواصفات قبل ما تطلب.</p><p class="body-2 price"><s class="muted">599 جنيه</s> 390 جنيه للقطعة</p><p class="body-3 muted">قطعتين بـ 600 جنيه · 3 قطع بـ 800 جنيه</p><p class="caption-2 muted note">منتج بتصميم مشابه، مش منتج آبل الأصلي.</p></article>
  </div>
 </div></section>
 
@@ -146,6 +152,16 @@ footer a{color:var(--muted);margin-inline-end:var(--s200)}
  <h2 class="heading-5" style="margin-bottom:0">اطلب دلوقتي على واتساب</h2>
  <p class="body-3">ابعت رسالة وهنرد عليك.</p>
  <a class="btn button-lg" href="https://wa.me/201032715994?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9" target="_blank" rel="noopener"><svg id="wa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>اطلب على واتساب</a>
+</div></section>
+
+<section id="catalog" class="rv light catalog"><div class="wrap">
+ <h2 class="heading-5">منتجات تانية</h2>
+ <p class="body-3 muted" style="margin:calc(var(--s200) * -1 + 0px) 0 var(--s300)">منتجات جديدة هتتضاف هنا قريب.</p>
+ <div class="grid">
+  <article class="card empty"><h3 class="title-2">منتج جديد</h3><p class="body-3 muted">مكان فاضي لمنتج هيتضاف قريب.</p><span class="caption-2 soon">قريباً</span></article>
+  <article class="card empty"><h3 class="title-2">منتج جديد</h3><p class="body-3 muted">مكان فاضي لمنتج هيتضاف قريب.</p><span class="caption-2 soon">قريباً</span></article>
+  <article class="card empty"><h3 class="title-2">منتج جديد</h3><p class="body-3 muted">مكان فاضي لمنتج هيتضاف قريب.</p><span class="caption-2 soon">قريباً</span></article>
+ </div>
 </div></section>
 </main>
 <footer><div class="wrap caption-2 muted">
